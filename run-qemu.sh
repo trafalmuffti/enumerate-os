@@ -32,10 +32,11 @@ fi
 cp "$OVMF_VARS" target/OVMF_VARS.fd
 
 if [ "$1" = "capture" ]; then
-    # Feed the shell two commands over serial: enumerate again, then exit.
+    # Feed the shell commands over serial: enumerate again, list the
+    # Component Name 2 human-readable names, then exit.
     # The delay matters: bytes sent while OVMF is still booting are read
     # (and dropped) by the firmware's own serial console.
-    (sleep 20; printf 'all\nexit\n'; sleep 10) | timeout 120 qemu-system-x86_64 \
+    (sleep 20; printf 'all\nnames\nexit\n'; sleep 10) | timeout 120 qemu-system-x86_64 \
         -machine q35 -m 256 -cpu max \
         -drive if=pflash,format=raw,readonly=on,file="$OVMF_CODE" \
         -drive if=pflash,format=raw,file=target/OVMF_VARS.fd \

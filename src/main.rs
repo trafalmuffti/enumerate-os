@@ -7,12 +7,15 @@ mod serial;
 
 use alloc::collections::BTreeMap;
 use alloc::format;
-use alloc::string::String;
+use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 use core::arch::x86_64::__cpuid_count;
 use raw_cpuid::CpuId;
 use uefi::prelude::*;
 use uefi::proto::console::text::Key;
+use uefi::proto::driver::ComponentName2;
+use uefi::Identify;
+use uefi::table::boot::{OpenProtocolAttributes, OpenProtocolParams};
 use uefi::table::boot::SearchType;
 use uefi::table::runtime::ResetType;
 
@@ -258,6 +261,91 @@ fn uefi_protocols(st: &SystemTable<Boot>) {
     }
 }
 
+fn uefi_names(st: &SystemTable<Boot>) {
+    out!("== Component Name 2: human-readable names ==");
+    let bs = st.boot_services();
+    let handles = match bs.locate_handle_buffer(SearchType::ByProtocol(&ComponentName2::GUID)) {
+        Ok(h) => h,
+        Err(e) => {
+            out!("<locate ComponentName2 handles failed: {e:?}>");
+            return;
+        }
+    };
+    out!("Component Name 2 handles: {}", handles.len());
+    let mut distinct: Vec<String> = Vec::new();
+    let mut named = 0usize;
+    for (i, &handle) in handles.iter().enumerate() {
+        // Read-only open (GetProtocol) so we never disturb the driver;
+        // fall back to an exclusive open if firmware refuses it.
+        let opened = unsafe {
+            bs.open_protocol::<ComponentName2>(
+                OpenProtocolParams {
+                    handle,
+                    agent: bs.image_handle(),
+                    controller: None,
+                },
+                OpenProtocolAttributes::GetProtocol,
+            )
+        };
+        let cn = match opened {
+            Ok(cn) => cn,
+            Err(_) => match bs.open_protocol_exclusive::<ComponentName2>(handle) {
+                Ok(cn) => cn,
+                Err(e) => {
+                    out!("[{}] handle {:p}: <open failed: {:?}>", i, handle.as_ptr(), e.status());
+                    continue;
+                }
+            },
+        };
+        // Pick English if offered, otherwise the driver's first language.
+        let langs: Vec<String> = match cn.supported_languages() {
+            Ok(iter) => iter.map(|l| l.to_string()).collect(),
+            Err(_) => alloc::vec!["en".to_string()],
+        };
+        let lang = langs
+            .iter()
+            .find(|l| l.as_str() == "en" || l.starts_with("en-") || l.starts_with("en;"))
+            .cloned()
+            .unwrap_or_else(|| langs.first().cloned().unwrap_or_else(|| "en".to_string()));
+        // Driver name: try the chosen language, then every other offered one.
+        let mut driver: Option<String> = None;
+        for l in core::iter::once(&lang).chain(langs.iter().filter(|l| *l != &lang)) {
+            if let Ok(name) = cn.driver_name(l) {
+                driver = Some(format!("{name}"));
+                break;
+            }
+        }
+        // Controller name for this handle itself, if the driver manages it.
+        let mut controller: Option<String> = None;
+        for l in core::iter::once(&lang).chain(langs.iter().filter(|l| *l != &lang)) {
+            if let Ok(name) = cn.controller_name(handle, None, l) {
+                controller = Some(format!("{name}"));
+                break;
+            }
+        }
+        match &driver {
+            Some(d) => {
+                named += 1;
+                if !distinct.contains(d) {
+                    distinct.push(d.clone());
+                }
+            }
+            None => {}
+        }
+        match (driver, controller) {
+            (Some(d), Some(c)) if c != d => {
+                out!("[{i}] {:p}: driver \"{d}\"  controller \"{c}\"", handle.as_ptr())
+            }
+            (Some(d), _) => out!("[{i}] {:p}: \"{d}\"", handle.as_ptr()),
+            (None, Some(c)) => out!("[{i}] {:p}: controller \"{c}\"", handle.as_ptr()),
+            (None, None) => {
+                out!("[{i}] {:p}: <no name in any language: {}>", handle.as_ptr(), langs.join(";"))
+            }
+        }
+    }
+    out!("named: {named}/{}  distinct driver names: {}", handles.len(), distinct.len());
+}
+
 fn uefi_all(st: &SystemTable<Boot>) {
     uefi_summary(st);
     uefi_config(st);
@@ -278,6 +366,7 @@ fn help() {
     out!("  uefi config     configuration tables only");
     out!("  uefi memmap     memory map summary only");
     out!("  uefi protocols  handles & protocols only");
+    out!("  names, uefi names  human-readable names from Component Name 2 handles");
     out!("  all             cpuid (decoded + raw) and uefi, everything");
     out!("  clear           clear the console");
     out!("  exit, shutdown  power off via UEFI runtime services");
@@ -295,6 +384,7 @@ fn run(cmd: &str, st: &mut SystemTable<Boot>) {
         "uefi config" => uefi_config(st),
         "uefi memmap" => uefi_memmap(st),
         "uefi protocols" => uefi_protocols(st),
+        "names" | "uefi names" => uefi_names(st),
         "all" => {
             cpuid_decoded();
             cpuid_raw();

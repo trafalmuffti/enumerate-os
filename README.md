@@ -42,6 +42,8 @@ enumerate> cpuid          decoded CPUID
 enumerate> cpuid raw      raw CPUID leaf dump
 enumerate> uefi           all UEFI enumeration
 enumerate> uefi vars      variables only   (also: config | memmap | protocols)
+enumerate> names          human-readable driver/controller names from every
+                          Component Name 2 protocol handle (alias: uefi names)
 enumerate> all            everything
 enumerate> exit           power off via UEFI runtime services
 ```
