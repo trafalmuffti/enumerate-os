@@ -1,0 +1,311 @@
+enumerate-os — a UEFI shell that enumerates the machine
+========================================================
+== CPUID (decoded, via raw-cpuid) ==
+vendor: AuthenticAMD
+brand:  QEMU TCG CPU version 2.5+
+family: 6 (base 6 + ext 0)  model: 6 (base 6 + ext 0)  stepping: 3
+brand index: 0  max logical CPUs/package: 0  CLFLUSH line: 64 bytes
+features (leaf 1): fpu pse tsc msr pae cx8 apic cx16 mmx fxsr sse sse2 sse3 pclmulqdq ssse3 fma sse4.1 sse4.2 movbe popcnt aesni xsave avx f16c rdrand hypervisor
+features (leaf 7): fsgsbase bmi1 avx2 bmi2 rdseed adx smap sha clflushopt
+hypervisor: QEMU
+== CPUID (raw leaves, via __cpuid_count) ==
+max basic leaf: 0xd  max extended leaf: 0x8000000a
+cpuid 00000000:0: eax=0000000d ebx=68747541 ecx=444d4163 edx=69746e65
+cpuid 00000001:0: eax=00000663 ebx=00000800 ecx=f6d8320b edx=0fcbfbfd
+cpuid 00000002:0: eax=00000000 ebx=00000000 ecx=00000000 edx=00000000
+cpuid 00000003:0: eax=00000000 ebx=00000000 ecx=00000000 edx=00000000
+cpuid 00000004:0: eax=00000000 ebx=00000000 ecx=00000000 edx=00000000
+cpuid 00000004:1: eax=00000000 ebx=00000000 ecx=00000000 edx=00000000
+cpuid 00000004:2: eax=00000000 ebx=00000000 ecx=00000000 edx=00000000
+cpuid 00000004:3: eax=00000000 ebx=00000000 ecx=00000000 edx=00000000
+cpuid 00000005:0: eax=00000000 ebx=00000000 ecx=00000003 edx=00000000
+cpuid 00000006:0: eax=00000004 ebx=00000000 ecx=00000000 edx=00000000
+cpuid 00000007:0: eax=00000001 ebx=21dc43a9 ecx=8041020c edx=00000010
+cpuid 00000008:0: eax=00000000 ebx=00000000 ecx=00000000 edx=00000000
+cpuid 00000009:0: eax=00000000 ebx=00000000 ecx=00000000 edx=00000000
+cpuid 0000000a:0: eax=00000000 ebx=00000000 ecx=00000000 edx=00000000
+cpuid 0000000b:0: eax=00000000 ebx=00000001 ecx=00000100 edx=00000000
+cpuid 0000000c:0: eax=00000000 ebx=00000000 ecx=00000000 edx=00000000
+cpuid 0000000d:0: eax=0000021f ebx=00000240 ecx=00000a88 edx=00000000
+cpuid 0000000d:1: eax=00000005 ebx=000003c8 ecx=00000000 edx=00000000
+cpuid 0000000d:2: eax=00000100 ebx=00000240 ecx=00000000 edx=00000000
+cpuid 0000000d:3: eax=00000040 ebx=000003c0 ecx=00000000 edx=00000000
+cpuid 80000000:0: eax=8000000a ebx=68747541 ecx=444d4163 edx=69746e65
+cpuid 80000001:0: eax=00000663 ebx=00000000 ecx=00000175 edx=edd3fbfd
+cpuid 80000002:0: eax=554d4551 ebx=47435420 ecx=55504320 edx=72657620
+cpuid 80000003:0: eax=6e6f6973 ebx=352e3220 ecx=0000002b edx=00000000
+cpuid 80000004:0: eax=00000000 ebx=00000000 ecx=00000000 edx=00000000
+cpuid 80000005:0: eax=01ff01ff ebx=01ff01ff ecx=40020140 edx=40020140
+cpuid 80000006:0: eax=00000000 ebx=42004200 ecx=02008140 edx=00808140
+cpuid 80000007:0: eax=00000000 ebx=00000000 ecx=00000000 edx=00000000
+cpuid 80000008:0: eax=00003928 ebx=00000204 ecx=00000000 edx=00000000
+cpuid 80000009:0: eax=00000000 ebx=00000000 ecx=00000000 edx=00000000
+cpuid 8000000a:0: eax=00000001 ebx=00000010 ecx=00000000 edx=10010001
+== UEFI (system table) ==
+UEFI revision:      2.7
+firmware vendor:    Ubuntu distribution of EDK II
+firmware revision:  0x10000
+firmware time:      2026-11-29 22:49:31.000000000 (local)
+== UEFI configuration tables (11) ==
+ee4e5898-3914-4259-9d6e-dc7bd79403cf @ 0xf8ebe98
+05ad34ba-6f02-4214-952e-4da0398e2bb9 @ 0xfeb0080  (DXE Services)
+7739f24c-93d7-11d4-9a3a-0090273fc14d @ 0xf8e7018  (HOB List)
+4c19049f-4137-4dd3-9c10-8b97a83ffdfa @ 0xfeaf9e0  (Memory Type Information)
+49152e77-1ada-4764-b7a2-7afefed95e8b @ 0xfeb1d60  (Debug Image Info)
+060cc026-4c0d-4dda-8f41-595fef00a502 @ 0xf989018
+eb9d2d31-2d88-11d3-9a16-0090273fc14d @ 0xf988000  (SMBIOS)
+f2fd1544-9794-4a2c-992e-e5bbcf20e394 @ 0xf986000  (SMBIOS 3.0)
+eb9d2d30-2d88-11d3-9a16-0090273fc14d @ 0xfb7e000  (ACPI 1.0 (RSDP))
+8868e871-e4f1-11d3-bc22-0080c73c8881 @ 0xfb7e014  (ACPI 2.0 (RSDP))
+dcfa911d-26eb-469f-a220-38b7dc461220 @ 0xe1a9118
+== UEFI variables ==
+count: 40
+VariableKey { name: "OsIndicationsSupported", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "BootOptionSupport", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "LangCodes", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "PlatformLangCodes", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "PlatformRecovery0000", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "ConOutDev", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "ErrOutDev", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "ConInDev", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "BootCurrent", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "MTC", vendor: eb704011-1402-11d3-8e77-00a0c969723b }
+VariableKey { name: "Attempt 1", vendor: 59324945-ec44-4c0d-b1cd-9db139df070c }
+VariableKey { name: "Attempt 2", vendor: 59324945-ec44-4c0d-b1cd-9db139df070c }
+VariableKey { name: "Attempt 3", vendor: 59324945-ec44-4c0d-b1cd-9db139df070c }
+VariableKey { name: "Attempt 4", vendor: 59324945-ec44-4c0d-b1cd-9db139df070c }
+VariableKey { name: "Attempt 5", vendor: 59324945-ec44-4c0d-b1cd-9db139df070c }
+VariableKey { name: "Attempt 6", vendor: 59324945-ec44-4c0d-b1cd-9db139df070c }
+VariableKey { name: "Attempt 7", vendor: 59324945-ec44-4c0d-b1cd-9db139df070c }
+VariableKey { name: "InitialAttemptOrder", vendor: 4b47d616-a8d6-4552-9d44-ccad2e0f4cf9 }
+VariableKey { name: "Attempt 8", vendor: 59324945-ec44-4c0d-b1cd-9db139df070c }
+VariableKey { name: "Boot0000", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "Timeout", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "PlatformLang", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "Lang", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "VarErrorFlag", vendor: 04b37fe8-f6ae-480b-bdd5-37d98c5e89aa }
+VariableKey { name: "Key0000", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "Key0001", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "ConOut", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "ConIn", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "ErrOut", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "525400123456", vendor: 5b446ed1-e30b-4faa-871a-3654eca36080 }
+VariableKey { name: "525400123456", vendor: 937fe521-95ae-4d1a-8929-48bcd90ad31a }
+VariableKey { name: "ClientId", vendor: 9fb9a8a1-2f4a-43a6-889c-d0f7b6c47ad5 }
+VariableKey { name: "Boot0001", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "Boot0002", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "Boot0003", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "Boot0004", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "Boot0005", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "Boot0006", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "BootOrder", vendor: GLOBAL_VARIABLE }
+VariableKey { name: "MemoryTypeInformation", vendor: 4c19049f-4137-4dd3-9c10-8b97a83ffdfa }
+== UEFI memory map ==
+entries: 127  total: 12803 MiB
+ACPI_NON_VOLATILE: 5 entries, 2 MiB
+ACPI_RECLAIM: 1 entries, 0 MiB
+BOOT_SERVICES_CODE: 50 entries, 4 MiB
+BOOT_SERVICES_DATA: 53 entries, 35 MiB
+CONVENTIONAL: 8 entries, 209 MiB
+LOADER_CODE: 1 entries, 0 MiB
+LOADER_DATA: 1 entries, 0 MiB
+MMIO: 1 entries, 4 MiB
+RESERVED: 3 entries, 12544 MiB
+RUNTIME_SERVICES_CODE: 1 entries, 1 MiB
+RUNTIME_SERVICES_DATA: 3 entries, 2 MiB
+-- first entries --
+BOOT_SERVICES_CODE phys=0x0 pages=1 (0x1000 bytes) attr=MemoryAttribute(UNCACHEABLE | WRITE_COMBINE | WRITE_THROUGH | WRITE_BACK)
+CONVENTIONAL phys=0x1000 pages=159 (0x9f000 bytes) attr=MemoryAttribute(UNCACHEABLE | WRITE_COMBINE | WRITE_THROUGH | WRITE_BACK)
+CONVENTIONAL phys=0x100000 pages=1792 (0x700000 bytes) attr=MemoryAttribute(UNCACHEABLE | WRITE_COMBINE | WRITE_THROUGH | WRITE_BACK)
+ACPI_NON_VOLATILE phys=0x800000 pages=8 (0x8000 bytes) attr=MemoryAttribute(UNCACHEABLE | WRITE_COMBINE | WRITE_THROUGH | WRITE_BACK)
+CONVENTIONAL phys=0x808000 pages=3 (0x3000 bytes) attr=MemoryAttribute(UNCACHEABLE | WRITE_COMBINE | WRITE_THROUGH | WRITE_BACK)
+ACPI_NON_VOLATILE phys=0x80b000 pages=1 (0x1000 bytes) attr=MemoryAttribute(UNCACHEABLE | WRITE_COMBINE | WRITE_THROUGH | WRITE_BACK)
+CONVENTIONAL phys=0x80c000 pages=4 (0x4000 bytes) attr=MemoryAttribute(UNCACHEABLE | WRITE_COMBINE | WRITE_THROUGH | WRITE_BACK)
+ACPI_NON_VOLATILE phys=0x810000 pages=240 (0xf0000 bytes) attr=MemoryAttribute(UNCACHEABLE | WRITE_COMBINE | WRITE_THROUGH | WRITE_BACK)
+BOOT_SERVICES_DATA phys=0x900000 pages=3712 (0xe80000 bytes) attr=MemoryAttribute(UNCACHEABLE | WRITE_COMBINE | WRITE_THROUGH | WRITE_BACK)
+CONVENTIONAL phys=0x1780000 pages=42997 (0xa7f5000 bytes) attr=MemoryAttribute(UNCACHEABLE | WRITE_COMBINE | WRITE_THROUGH | WRITE_BACK)
+BOOT_SERVICES_DATA phys=0xbf75000 pages=32 (0x20000 bytes) attr=MemoryAttribute(UNCACHEABLE | WRITE_COMBINE | WRITE_THROUGH | WRITE_BACK)
+CONVENTIONAL phys=0xbf95000 pages=8662 (0x21d6000 bytes) attr=MemoryAttribute(UNCACHEABLE | WRITE_COMBINE | WRITE_THROUGH | WRITE_BACK)
+== UEFI handles & protocols ==
+handles: 239
+distinct protocols: 162
+00720665-67eb-4a99-baf7-d3c33a1c7cc9  x1
+0167ccc4-d0f7-4f21-a3ef-9e64b7cdce8b  x1
+03583ff6-cb36-4940-947e-b9b39f4afaf7  x1
+0379be4e-d706-437d-b037-edb82fb772a4  x1
+03c4e603-ac28-11d3-9a2d-0090273fc14d  x2
+05c99a21-c70f-4ad2-8a5f-35df3343f51e  x1
+09576e91-6d3f-11d2-8e39-00a0c969723b  x35
+0a8badd5-03b8-4d19-b128-7b8f0edaa596  x1
+0fd96974-23aa-4cdc-b9cb-98d17750322a  x1
+107a772c-d5e1-11d4-9a46-0090273fc14d  x61
+11b34006-d85b-4d0a-a290-d5a571310ef7  x1
+13a3f0f6-264a-3ef0-f2e0-dec512342f34  x1
+13ac6dd1-73d0-11d4-b06b-00aa00bd6de7  x1
+143b7632-b81b-4cb7-abd3-b625a5b9bffe  x1
+151c8eae-7f2c-472c-9e54-9828194f6a88  x3
+15853d7c-3ddf-43e0-a1cb-ebf85b8f872c  x1
+18a031ab-b443-4d1a-a5c0-0c09261e9f71  x64
+19cb87ab-2cb9-4665-8360-ddcf6054f79d  x1
+19df145a-b1d4-453f-8507-38816676d7f6  x1
+1a1241e6-8f19-41a9-bc0e-e8ef39e06546  x1
+1aced566-76ed-4218-bc81-767f1f977a89  x1
+1d3de7f0-0807-424f-aa69-11a54e19a46f  x1
+1d85cd7f-f43d-11d2-9a0c-0090273fc14d  x1
+1da97072-bddc-4b30-99f1-72a0b56fff2a  x1
+1e5668e2-8481-11d4-bcf1-0080c73c8881  x1
+1f73b18d-4630-43c1-a1de-6f80855d7da4  x1
+215fdd18-bd50-4feb-890b-58ca0b4739e9  x3
+220e73b6-6bdb-4413-8405-b974b108619a  x1
+26baccb1-6f42-11d4-bce7-0080c73c8881  x1
+26baccb2-6f42-11d4-bce7-0080c73c8881  x1
+26baccb3-6f42-11d4-bce7-0080c73c8881  x1
+2755590c-6f3c-42fa-9ea4-a3ba543cda25  x1
+27cfac87-46cc-11d4-9a38-0090273fc14d  x1
+27cfac88-46cc-11d4-9a38-0090273fc14d  x1
+28a03ff4-12b3-4305-a417-bb1a4f94081e  x1
+28be27e5-66cc-4a31-a315-db14c3744d85  x1
+2c8759d5-5c2d-66ef-925f-b66c101957e2  x11
+2df6ba0b-7092-440d-bd04-fb091ec3f3c1  x1
+2f707ebb-4a1a-11d4-9a38-0090273fc14d  x1
+2fe800be-8f01-4aa6-946b-d71388e1833f  x1
+30cfe3e7-3de1-4586-be20-deaba1b3b793  x1
+31878c87-0b75-11d5-9a4f-0090273fc14d  x1
+31a6406a-6bdf-4e46-b2a2-ebaa89c40920  x1
+330d4706-f2a0-4e4f-a369-b66fa8d54385  x12
+387477c1-69c7-11d2-8e39-00a0c969723b  x3
+387477c2-69c7-11d2-8e39-00a0c969723b  x4
+3ad9df29-4501-478d-b1f8-7f7fe70e50f3  x6
+3bc1b285-8a15-4a82-aabf-4d7d13fb3265  x1
+3c7200e9-005f-4ea4-87de-a3dfac8a27c3  x3
+3e35c163-4074-45dd-431e-23989dd86b32  x1
+3ebd9e82-2c78-4de6-9786-8d4bfcb7c881  x1
+3fdda605-a76e-4f46-ad29-12f4531b3d08  x1
+4006c0c1-fcb3-403e-996d-4a6c8724e06d  x1
+41d94cd2-35b6-455a-8258-d4e51334aadd  x11
+4311edc0-6054-46d4-9e40-893ea952fccc  x1
+46e44855-bd60-4ab7-ab0d-a679b9447d77  x2
+480f8ae9-0c46-4aa9-bc89-db9fba619806  x1
+4b5dc1df-1eaa-48b2-a7e9-eac489a00b5c  x1
+4cf5b200-68b8-4ca5-9eec-b23e3f50029a  x6
+4f948815-b4b9-43cb-8a33-90e060b34955  x5
+5053697e-2cbc-4819-90d9-0580deee5754  x1
+53cd299f-2bc1-40c0-8c07-23f64fdb30e0  x1
+56ec3091-954c-11d2-8e3f-00a0c969723b  x4
+587e72d7-cc50-4f79-8209-ca291fc1a10f  x1
+59324945-ec44-4c0d-b1cd-9db139df070c  x1
+5b1b31a1-9562-11d2-8e3f-00a0c969723b  x102
+5b446ed1-e30b-4faa-871a-3654eca36080  x1
+5be40f57-fa68-4610-bbbf-e9c5fcdad365  x1
+5c198761-16a8-4e69-972c-89d67954f81d  x1
+60ff8964-e906-41d0-afed-f241e974e08e  x1
+6441f818-6362-4e44-b570-7dba31dd2453  x1
+65530bc7-a359-410f-b010-5aadc7ec2b62  x2
+665e3ff5-46cc-11d4-9a38-0090273fc14d  x1
+665e3ff6-46cc-11d4-9a38-0090273fc14d  x1
+66ed4721-3c98-4d3e-81e3-d03dd39a7254  x1
+695d7835-8d47-4c11-ab22-fa8acce7ae7a  x1
+6a1ee763-d47a-43b4-aabe-ef1de2ab56fc  x4
+6a7a5cff-e8d9-4f70-bada-75ab3025ce14  x65
+6f6c7323-2077-7523-6e68-656c7066756c  x1
+7671d9d0-53db-4173-aa69-2327f21f0bc7  x1
+78247c57-63db-4708-99c2-a8b4a9a61f6b  x1
+7ab33a91-ace5-4326-b572-e7ee33d39f16  x3
+7ca1024f-eb17-11e5-9dba-28d2447c4829  x1
+7f1647c8-b76e-44b2-a565-f70ff19cd19e  x1
+81d1675c-86f6-48df-bd95-9a6e4f0925c3  x1
+83f01464-99bd-45e5-b383-af6305d8e9e6  x1
+86212936-0e76-41c8-a03a-2af2fc1c39e2  x1
+864e1ca8-85eb-4d63-9dcc-6e0fc90ffd55  x1
+87c8bad7-0595-4053-8297-dede395f5d5b  x2
+8a219718-4ef5-4761-91c8-c0f04bda9e56  x2
+8b843e20-8132-4852-90cc-551a4e4a7f1c  x1
+8cf2f62c-bc9b-4821-808d-ec9ec421a1a0  x1
+8d59d32b-c655-4ae9-9b15-f25904992a43  x1
+8f644fa9-e850-4db1-9ce2-0b44698e8da4  x2
+9042a9de-23dc-4a38-96fb-7aded080516a  x2
+928939b2-4235-462f-9580-f6a2b2c21a4f  x1
+932f47e6-2362-4002-803e-3cd54b138f85  x1
+937fe521-95ae-4d1a-8929-48bcd90ad31a  x1
+94ab2f58-1438-4ef1-9152-18941a3a0e68  x1
+952cb795-ff36-48cf-a249-4df486d6ab8d  x1
+964e5b21-6459-11d2-8e39-00a0c969723b  x3
+964e5b22-6459-11d2-8e39-00a0c969723b  x1
+96f46153-97a7-4793-acc1-fa19bf78ea97  x1
+9bbe29e9-fda1-41ec-ad52-452213742d2e  x1
+9d9a39d8-bd42-4a73-a4d5-8ee94be11380  x1
+9da34ae0-eaf9-4bbf-8ec3-fd60226c44be  x1
+9e23d768-d2f3-4366-9fc3-3a7aba864374  x1
+9fb9a8a1-2f4a-43a6-889c-d0f7b6c47ad5  x1
+a19832b9-ac25-11d3-9a2d-0090273fc14d  x3
+a1e37052-80d9-4e65-a317-3e9a55c43ec9  x1
+a46423e3-4617-49f1-b9ff-d1bfa9115839  x1
+a4c751fc-23ae-4c3e-92e9-4964cf63f349  x1
+a770c357-b693-4e6d-a6cf-d21c728e550b  x1
+a77b2472-e282-4e9f-a245-c2c0e27bbcc1  x3
+aa0e8bc1-dabc-46b0-a844-37b8169b2bea  x1
+aaeaccfd-f27b-4c17-b610-75ca1f2dfb52  x1
+ab38a0df-6873-44a9-87e6-d4eb56148449  x1
+ad61f191-ae5f-4c0e-b9fa-e869d288c64f  x1
+af23b340-97b4-4685-8d4f-a3f28169b21d  x1
+b625b186-e063-44f7-8905-6a74dc6f52b4  x1
+b7dfb4e1-052f-449f-87be-9818fc91b733  x1
+b95e9fda-26de-48d2-8807-1f9107ac5e3a  x1
+b9d4c360-bcfb-4f9b-9298-53c136982258  x1
+bb00a5ca-08ce-462f-a537-43c74a825ca4  x1
+bb25cf6f-f1d4-11d2-9a0c-0090273fc1fd  x1
+bc62157e-3e33-4fec-9920-2d3b36d750df  x101
+bd445d79-b7ad-4f04-9ad8-29bd2040eb3c  x1
+bdc8e6af-d9bc-4379-a72a-e0c4e75dae1c  x1
+bf0a78ba-ec29-49cf-a1c9-7ae54eab6a51  x1
+c51711e7-b4bf-404a-bfb8-0a048ef1ffe4  x1
+c88b0b6d-0dfc-49a7-9cb4-49074b4c3a78  x1
+cd3d0a05-9e24-437c-a891-1ee053db7638  x1
+cdea2bd3-fc25-4c1c-b97c-b31186064990  x1
+ce345171-ba0b-11d2-8e4f-00a0c969723b  x3
+cf8034be-6768-4d8b-b739-7cce683a9fbe  x1
+d2b2b828-0826-48a7-b3df-983c006024f0  x1
+d3b36f2b-d551-11d4-9a46-0090273fc14d  x2
+d3b36f2c-d551-11d4-9a46-0090273fc14d  x2
+d3b36f2d-d551-11d4-9a46-0090273fc14d  x1
+d432a67f-14dc-484b-b3bb-3f0291849327  x2
+d8117cfe-94a6-11d4-9a3a-0090273fc14d  x1
+d9760ff3-3cca-4267-80f9-7527fafa4223  x1
+dd9e7534-7762-4698-8c14-f58517a625aa  x3
+e18541cd-f755-4f73-928d-643c8a79b229  x1
+e4f61863-fe2c-4b56-a8f4-08519bc439df  x1
+e857caf6-c046-45dc-be3f-ee0765fba887  x1
+e9ca4775-8657-47fc-97e7-7ed65a084324  x1
+eb23f55a-7863-4ac2-8d3d-956535de0375  x1
+eb97088e-cfdf-49c6-be4b-d906a5b20e86  x1
+ec20eb79-6c1a-4664-9a0d-d2e4cc16d664  x1
+ec835dd3-fe0f-617b-a621-b350c3e13388  x1
+ecebcb00-d9c8-11e4-af3d-8cdcd426c973  x1
+ee4e5898-3914-4259-9d6e-dc7bd79403cf  x1
+ef9fc172-a1b2-4693-b327-6d32fc416042  x1
+f36ff770-a7e1-42cf-9ed2-56f0f271f44c  x1
+f44c00ee-1f2c-4a00-aa09-1c9f3e0800a3  x1
+f4b427bb-ba21-4f16-bc4e-43e416ab619c  x1
+f8775d50-8abd-4adf-92ac-853e51f6c8dc  x1
+fa20568b-548b-4b2b-81ef-1ba08d4a3cec  x1
+fa3cde4c-87c2-427d-aede-7dd096c88c58  x1
+fd0f4478-0efd-461d-ba2d-e58c45fd5f5e  x1
+ffe06bdd-6107-46a6-7bb2-5a9c7ec5275c  x1
+
+commands:
+  help            this list
+  cpuid           decoded CPUID (vendor, brand, family/model, features)
+  cpuid raw       raw CPUID leaf dump
+  uefi            UEFI summary + config tables + variables + memory map + protocols
+  uefi vars       UEFI variables only
+  uefi config     configuration tables only
+  uefi memmap     memory map summary only
+  uefi protocols  handles & protocols only
+  all             cpuid (decoded + raw) and uefi, everything
+  clear           clear the console
+  exit, shutdown  power off via UEFI runtime services
+  reboot          reset via UEFI runtime services
+
+Type on either the keyboard or the serial port. `exit` powers off.
+
+

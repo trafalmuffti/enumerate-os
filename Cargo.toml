@@ -1,0 +1,15 @@
+[package]
+name = "enumerate-os"
+version = "0.1.0"
+edition = "2021"
+description = "A tiny UEFI shell in Rust that enumerates CPUID and UEFI firmware state, mirrored to the serial port"
+license = "MIT"
+
+[dependencies]
+uefi = { version = "0.28", features = ["alloc", "global_allocator", "panic_handler"] }
+raw-cpuid = "11"
+
+[profile.release]
+panic = "abort"
+lto = true
+opt-level = "s"
